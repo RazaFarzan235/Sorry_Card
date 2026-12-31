@@ -1,0 +1,587 @@
+:root {
+  --night: #1d0b25;
+  --plum: #3b1741;
+  --rose: #e8728c;
+  --gold: #ffd48a;
+  --petal: #ffe9e4;
+  --petal-soft: #dcb9c4;
+  --paper: #fff1e2;
+  --ink: #4a2142;
+  --ui: 'Laila', Georgia, serif;
+  --hand: 'Kalam', 'Segoe Print', cursive;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--petal);
+  font-family: var(--ui);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Background */
+#root::before,
+.glow {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#root::before {
+  background: linear-gradient(180deg, var(--night) 0%, var(--plum) 72%, #5d2450 100%);
+}
+
+.glow {
+  background:
+    radial-gradient(70% 42% at 50% 108%, rgb(255 196 120 / 0.62), transparent 72%),
+    radial-gradient(110% 62% at 50% 112%, rgb(232 114 140 / 0.55), transparent 74%);
+  transition: opacity 1.6s ease;
+}
+
+/* Shared layout */
+.scene {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(2rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom));
+  text-align: center;
+  overflow-x: clip;
+  animation: fade 0.7s ease both;
+}
+
+h1 {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(1.8rem, 1.4rem + 2vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+  outline: none;
+}
+
+.title-large {
+  font-size: clamp(2.1rem, 1.5rem + 3.2vw, 3.6rem);
+}
+
+.lead {
+  margin: 0.75rem 0 0;
+  max-width: 34ch;
+  color: var(--petal-soft);
+  text-wrap: balance;
+}
+
+.action-slot {
+  min-height: 3.5rem;
+  margin-top: 1.75rem;
+  display: grid;
+  place-items: center;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.button {
+  min-height: 3.25rem;
+  padding: 0.7rem 1.9rem 0.55rem;
+  border: 2px solid var(--gold);
+  border-radius: 99px;
+  background: var(--gold);
+  color: #3a1233;
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.button:hover {
+  background: #ffe1ab;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button-outline {
+  background: rgb(29 11 37 / 0.35);
+  color: var(--petal);
+}
+
+.button-outline:hover {
+  background: rgb(29 11 37 / 0.65);
+}
+
+.button-quiet {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 212 138 / 0.7);
+  text-underline-offset: 0.35em;
+}
+
+.appear {
+  animation: fade 0.6s ease both;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Heart */
+.heart {
+  display: block;
+  overflow: visible;
+}
+
+.heart-opening {
+  width: min(52vw, 230px);
+  margin-bottom: 1.75rem;
+}
+
+.heart-opening + h1 + .button {
+  margin-top: 2.25rem;
+}
+
+.heart-button {
+  width: min(76vw, 330px);
+  margin-top: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.4s ease, filter 0.6s ease;
+}
+
+.heart-button.is-holding {
+  transform: scale(0.96);
+}
+
+.heart-button.is-mended {
+  cursor: default;
+  filter: drop-shadow(0 0 28px rgb(255 212 138 / 0.5));
+  animation: beat 0.9s ease;
+}
+
+.heart-finale {
+  width: min(38vw, 170px);
+  margin-bottom: 1.5rem;
+}
+
+/* Balloons */
+.balloons {
+  width: min(100%, 560px);
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0;
+}
+
+.balloon {
+  position: relative;
+  width: 33.33%;
+  height: clamp(168px, 27vh, 220px);
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+
+.balloon svg {
+  height: 100%;
+  max-width: 100%;
+  animation: bob 4.5s ease-in-out var(--delay) infinite alternate;
+}
+
+.balloon.is-popped {
+  cursor: default;
+}
+
+.note {
+  max-width: 94%;
+  padding: 0.75rem 0.7rem 0.6rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.35rem);
+  line-height: 1.25;
+  border-radius: 3px;
+  animation: note-in 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.balloon:nth-child(odd) .note {
+  rotate: -3deg;
+}
+
+.balloon:nth-child(even) .note {
+  rotate: 2.5deg;
+}
+
+.burst {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+}
+
+.burst i {
+  position: absolute;
+  width: 9px;
+  height: 14px;
+  margin: -7px -4.5px;
+  border-radius: 60% 40% 60% 40%;
+  background: var(--balloon);
+  animation: burst 0.6s ease-out both;
+}
+
+/* Envelope */
+.envelope-intro {
+  transition: opacity 0.4s ease;
+}
+
+.envelope-intro.is-hidden {
+  opacity: 0;
+}
+
+.envelope {
+  position: relative;
+  width: min(84vw, 380px);
+  aspect-ratio: 3 / 2;
+  margin: 5rem 0 2rem;
+  perspective: 900px;
+}
+
+.envelope > div {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.envelope-back {
+  background: #9c3656;
+}
+
+.envelope > .envelope-paper {
+  inset: 6% 6% 8%;
+  background: var(--paper);
+  border-radius: 4px;
+  transition: transform 0.9s ease 0.7s;
+}
+
+.envelope-front {
+  background: linear-gradient(170deg, #e58398, #cf5a78);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+  background: #f09aab;
+  clip-path: polygon(0 0, 100% 0, 50% 64%);
+  transform-origin: top;
+  transition: transform 0.7s ease;
+}
+
+.seal {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  margin: -42px;
+  padding: 14px 10px 10px;
+  border: 0;
+  border-radius: 50%;
+  background: #6d2148;
+  box-shadow: inset 0 0 0 3px rgb(255 212 138 / 0.65), 0 5px 14px rgb(60 10 40 / 0.45);
+  transition: transform 0.2s, opacity 0.3s;
+}
+
+.seal:hover {
+  transform: scale(1.06);
+}
+
+.envelope.is-open .seal {
+  opacity: 0;
+}
+
+.envelope.is-open .envelope-flap {
+  transform: rotateX(180deg);
+  /* Once open, the flap drops behind the rising paper. */
+  z-index: -1;
+  transition: transform 0.7s ease, z-index 0s 0.35s;
+}
+
+.envelope.is-open .envelope-paper {
+  transform: translateY(-62%);
+}
+
+/* Letter */
+.paper {
+  width: min(100%, 600px);
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1.35rem, 5.5vw, 3.25rem);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  line-height: 1.6;
+  text-align: left;
+  border-radius: 5px;
+  box-shadow: 0 24px 60px rgb(20 4 28 / 0.45);
+  animation: paper-in 0.7s ease both;
+}
+
+.paper p {
+  margin: 0.9em 0 0;
+}
+
+.paper-greeting {
+  max-width: none;
+  font-size: 1.35em;
+  font-weight: 400;
+}
+
+.unwritten {
+  visibility: hidden;
+}
+
+.pen {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-right: -2px;
+  vertical-align: -0.12em;
+  background: var(--rose);
+}
+
+.paper .paper-sign {
+  margin-top: 1.4em;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.paper .paper-sign.is-signed {
+  opacity: 1;
+}
+
+/* Forgiveness */
+.choices {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.reply {
+  margin: 1.25rem 0 0;
+  max-width: 30ch;
+  font-family: var(--hand);
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.reply-from {
+  margin: 0.6rem 0 0;
+  color: var(--gold);
+  font-family: var(--hand);
+  font-size: 1.2rem;
+}
+
+.fireworks {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The photo appears as the first rocket bursts, 0.9s after she says yes. */
+.photo {
+  position: relative;
+  width: clamp(190px, 31vh, 290px);
+  margin: 0;
+  padding: 10px 10px 0;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 5px;
+  rotate: -3deg;
+  box-shadow: 0 0 70px rgb(255 212 138 / 0.45), 0 18px 40px rgb(20 4 28 / 0.5);
+  animation: photo-in 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) 0.9s both;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 62%;
+  border-radius: 2px;
+}
+
+.photo figcaption {
+  padding: 0.5rem 0 0.35rem;
+  font-family: var(--hand);
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.photo-heart {
+  position: absolute;
+  right: -26px;
+  bottom: 26px;
+  width: 72px;
+  rotate: 10deg;
+  filter: drop-shadow(0 4px 8px rgb(60 10 40 / 0.45));
+  animation: beat 1.5s ease 1.8s infinite;
+}
+
+.thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.75rem;
+  animation: fade 1s ease 1.6s both;
+}
+
+.thanks .reply {
+  margin-top: 0.75rem;
+}
+
+.thanks .button-quiet {
+  margin-top: 1.1rem;
+}
+
+.petals {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+  width: var(--size);
+  height: calc(var(--size) * 0.72);
+  border-radius: 80% 8% 80% 20%;
+  background: currentColor;
+  animation: fall linear infinite both;
+}
+
+.petal-heart {
+  background: none;
+  font: calc(var(--size) * 1.4) / 1 'Segoe UI Symbol', sans-serif;
+}
+
+/* Motion */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes beat {
+  0%,
+  45%,
+  100% {
+    transform: scale(1);
+  }
+  15%,
+  32% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(6px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+@keyframes note-in {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes photo-in {
+  from {
+    transform: scale(0.1) rotate(-14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes burst {
+  from {
+    transform: rotate(var(--angle)) translateY(-12px);
+  }
+  to {
+    transform: rotate(var(--angle)) translateY(-78px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@keyframes paper-in {
+  from {
+    transform: translateY(40px) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--drift), calc(100vh + 80px)) rotate(var(--spin));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .petals {
+    display: none;
+  }
+}
